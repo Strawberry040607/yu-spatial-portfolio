@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>湛钧皓 · 环境艺术设计作品集</title>
+  <meta name="description" content="湛钧皓个人环艺/景观设计作品集：横向册页式专业排版，支持长卷滚动与3D翻页浏览模式、高清图纸2.8×缩放及导出PDF。" />
+  <link rel="stylesheet" href="./styles.css?v=106" />
+</head>
+<body>
+  <!-- 随当前项目主题色柔和呼吸的浅色建筑展厅光底（不影响白纸纯粹感） -->
+  <div class="ambient-wash" aria-hidden="true">
+    <span class="wash-orb wash-1"></span>
+    <span class="wash-orb wash-2"></span>
+  </div>
+
+  <!-- 顶部极简文档阅读器导航条（带弹性滑动主题色指示胶囊 + 翻页模式开关） -->
+  <header class="reader-bar" role="banner">
+    <div class="reader-bar-inner">
+      <a href="#resume-sheet" class="reader-title" id="reader-title">湛钧皓 · 环艺作品集</a>
+      <nav class="reader-nav" id="reader-nav" aria-label="作品集目录">
+        <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
+      </nav>
+      <div class="reader-actions">
+        <button type="button" class="btn-mode" id="btn-toggle-mode" title="切换长卷滚动 / 电子画册翻页模式">
+          <span class="mode-dot" aria-hidden="true"></span>
+          <span id="mode-btn-text">翻页模式</span>
+        </button>
+        <button type="button" class="btn-outline" id="btn-copy-email-top">复制邮箱</button>
+        <button type="button" class="btn-solid" id="btn-export-pdf">导出 PDF</button>
+      </div>
+    </div>
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- 电子画册翻页控制栏（仅在「翻页模式」激活时浮现） -->
+  <div class="flip-controls" id="flip-controls" aria-hidden="true">
+    <button type="button" class="flip-btn" id="flip-prev" aria-label="上一跨页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <span>上一页</span>
+    </button>
+    <div class="flip-status">
+      <span class="flip-page-num" id="flip-page-num">01 / 11</span>
+      <span class="flip-page-name" id="flip-page-name">个人简历</span>
+    </div>
+    <button type="button" class="flip-btn" id="flip-next" aria-label="下一跨页">
+      <span>下一页</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <!-- 作品集册页主画布 -->
+  <main class="booklet-canvas" id="booklet-canvas">
+    <!-- Sheet 00：个人简历 -->
+    <section class="spread-sheet resume-sheet" id="resume-sheet" data-nav="resume-sheet" data-sheet-label="个人简历" aria-label="个人简历"></section>
+
+    <!-- 各项目横向跨页 -->
+    <div id="projects-root"></div>
+  </main>
+
+  <footer class="booklet-footer">
+    <p id="footer-copy"></p>
+  </footer>
+
+  <!-- 右侧极简悬浮页面索引圆点条（长卷模式快速定位） -->
+  <aside class="sheet-rail" id="sheet-rail" aria-label="页面进度索引"></aside>
+
+  <!-- 右下角章节回顶浮标 -->
+  <button type="button" class="back-top-pill" id="back-top-pill" aria-label="返回顶部">
+    <span class="back-top-dot" id="back-top-dot"></span>
+    <span class="back-top-label" id="back-top-label">返回顶部</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- 2.8× 高清缩放看图灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="高清图纸预览">
+    <div class="lightbox-backdrop" id="lb-backdrop"></div>
+    <div class="lightbox-topbar">
+      <div class="lb-meta">
+        <span class="lb-counter" id="lb-counter">1 / 1</span>
+        <h3 class="lb-title" id="lb-title"></h3>
+        <p class="lb-caption" id="lb-caption"></p>
+      </div>
+      <div class="lb-controls">
+        <button class="lb-btn" id="lb-zoom-out" type="button" aria-label="缩小">−</button>
+        <button class="lb-btn lb-zoom-label" id="lb-zoom-reset" type="button">100%</button>
+        <button class="lb-btn" id="lb-zoom-in" type="button" aria-label="放大">+</button>
+        <button class="lb-btn" id="lb-close" type="button" aria-label="关闭">✕</button>
+      </div>
+    </div>
+
+    <div class="lightbox-viewport" id="lb-viewport">
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="上一张">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="lb-canvas" id="lb-canvas">
+        <img id="lb-img" src="" alt="" draggable="false" />
+      </div>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="下一张">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="lb-thumbs" id="lb-thumbs"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js?v=106"></script>
+  <script src="./app.js?v=106"></script>
+</body>
+</html>
